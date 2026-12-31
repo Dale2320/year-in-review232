@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Year in Review">
+<title>Year in Review</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#20231f;--muted:#777d75;--line:#e7e9e3;--accent:#273d34;--shadow:0 8px 30px rgba(31,42,34,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:900px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 17px calc(36px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}.brand{font-size:25px;font-weight:750;letter-spacing:-.04em;margin-top:3px}.icon-btn,.secondary,.primary,.toggle button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 13px;font-weight:600}.icon-btn{font-size:18px;padding:9px 12px}.yearbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.year-title{font-size:22px;font-weight:750;letter-spacing:-.04em}.year-actions{display:flex;gap:7px}.year-actions button{width:36px;height:36px;padding:0;font-size:19px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 18px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 12px}.stat strong{display:block;font-size:21px;letter-spacing:-.04em}.stat span{font-size:11px;color:var(--muted);font-weight:650}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 14px}.toggle{display:flex;background:#eceee9;border-radius:12px;padding:3px;gap:2px}.toggle button{border:0;background:transparent;padding:8px 11px;font-size:12px;color:var(--muted)}.toggle button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #00000012}.hint{font-size:11px;color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}.week-scroll{width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.week-content{display:flex;align-items:flex-start;gap:6px;width:max-content}.weekday{display:grid;grid-template-rows:repeat(7,12px);gap:4px;padding-top:0}.weekday span{text-align:center;color:var(--muted);font-size:8px;font-weight:650;width:10px;line-height:12px}.weekgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;width:max-content}.day{border:0;border-radius:3px;aspect-ratio:1;background:#e9ebe7;position:relative;min-width:0;min-height:0;padding:0;display:block}.day.empty{visibility:hidden}.day.today{outline:2px solid var(--ink);outline-offset:2px}.day.selected{outline:2px solid #111;outline-offset:2px}.day:focus-visible{outline:2px solid #111;outline-offset:2px}.monthgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.month{border:1px solid var(--line);border-radius:13px;padding:10px;min-width:0}.month-name{font-size:12px;font-weight:750;margin-bottom:8px}.month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.month-days .day{border-radius:3px}.month-days .daynum{font-size:8px;position:absolute;inset:0;display:grid;place-items:center;color:#263029;opacity:.65}.month-days .day.empty{visibility:hidden}.legend{display:flex;align-items:center;gap:5px;margin-top:14px;flex-wrap:wrap}.legend-label{font-size:10px;color:var(--muted);margin-right:3px}.swatch{width:13px;height:13px;border-radius:3px}.detail{margin-top:15px}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.detail-date{font-size:16px;font-weight:750}.close{border:0;background:transparent;color:var(--muted);font-size:21px;padding:0 4px}.ratingline{display:flex;align-items:baseline;gap:5px;margin:15px 0 7px}.rating-value{font-size:35px;font-weight:800;letter-spacing:-.06em}.outof{font-size:13px;color:var(--muted)}input[type=range]{width:100%;accent-color:#385e4a;margin:8px 0 3px}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.fieldlabel{display:block;font-size:12px;font-weight:700;margin:17px 0 7px}textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfa;color:var(--ink);line-height:1.45;outline:none}textarea:focus{border-color:#8b9c8e}.detail-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px}.primary{background:var(--accent);color:#fff;border-color:var(--accent);padding:11px 16px}.secondary{padding:10px 12px}.saved{font-size:11px;color:var(--muted)}.empty-state{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}.foot{font-size:10px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}.menu{position:relative}.menu-pop{display:none;position:absolute;right:0;top:44px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:13px;padding:6px;min-width:170px;box-shadow:var(--shadow)}.menu-pop.open{display:grid}.menu-pop button{border:0;background:#fff;text-align:left;padding:11px;border-radius:8px;font-size:12px}.menu-pop button:active{background:#f0f2ee}.notice{font-size:11px;color:var(--muted);margin-top:8px}
+@media(min-width:650px){.app{padding-left:28px;padding-right:28px}.weekgrid{grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:5px}.weekday{grid-template-rows:repeat(7,14px);gap:5px}.weekday span{line-height:14px}.monthgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.month{padding:13px}.month-days{gap:4px}.panel{padding:20px}.day{border-radius:4px}}
+@media(max-width:390px){.monthgrid{gap:7px}.month{padding:7px}.month-name{font-size:10px}.month-days{gap:2px}.month-days .daynum{font-size:7px}.toolbar{align-items:flex-start;flex-direction:column}.hint{align-self:flex-end}.stats{gap:6px}.stat{padding:11px 8px}.stat strong{font-size:19px}.panel{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="eyebrow">A little record of living</div><div class="brand">Year in Review</div></div>
+    <div class="menu">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu">···</button>
+      <div class="menu-pop" id="menuPop">
+        <button id="exportBtn">Export backup (.json)</button>
+        <button id="importBtn">Import backup</button>
+        <button id="aboutBtn">About your data</button>
+      </div>
+    </div>
+  </header>
+  <div class="yearbar">
+    <div class="year-title" id="yearTitle">2026</div>
+    <div class="year-actions"><button class="icon-btn" id="prevYear" aria-label="Previous year">‹</button><button class="icon-btn" id="nextYear" aria-label="Next year">›</button></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="avgStat">—</strong><span>YEAR AVERAGE</span></div>
+    <div class="stat"><strong id="loggedStat">0 / 365</strong><span>DAYS RECORDED</span></div>
+    <div class="stat"><strong id="bestStat">—</strong><span>BEST DAY</span></div>
+  </div>
+  <div class="toolbar">
+    <div class="toggle" role="group" aria-label="Calendar layout">
+      <button id="weeklyBtn" class="active" aria-pressed="true">Weekly grid</button>
+      <button id="monthlyBtn" aria-pressed="false">Monthly view</button>
+    </div>
+    <div class="hint">Tap a day to add a memory</div>
+  </div>
+  <section class="panel">
+    <div id="calendar"></div>
+    <div class="legend"><span class="legend-label">LOW</span><div id="legendColors" style="display:flex;gap:3px"></div><span class="legend-label">HIGH</span></div>
+  </section>
+  <section class="panel detail" id="detail" hidden>
+    <div class="detail-head"><div class="detail-date" id="detailDate"></div><button class="close" id="closeDetail" aria-label="Close">×</button></div>
+    <div class="ratingline"><span class="rating-value" id="ratingValue">5.0</span><span class="outof">/ 10</span></div>
+    <input id="rating" type="range" min="0" max="10" step="0.1" value="5" aria-label="Day rating">
+    <div class="range-labels"><span>0 · Very rough</span><span>10 · Amazing</span></div>
+    <label class="fieldlabel" for="description">What made today this rating?</label>
+    <textarea id="description" maxlength="3000" placeholder="Write a little about what happened, how you felt, or what you want to remember…"></textarea>
+    <div class="detail-actions"><span class="saved" id="saveStatus">Changes save on this device.</span><div style="display:flex;gap:7px"><button class="secondary" id="clearBtn">Clear</button><button class="primary" id="saveBtn">Save day</button></div></div>
+  </section>
+  <div class="foot">Your entries are stored in this browser on this device. Export a backup occasionally so you don't lose your memories.</div>
+  <input type="file" id="fileInput" accept="application/json,.json" hidden>
+</div>
+<script>
+(() => {
+  const KEY='yearInReview.entries.v1';
+  const $=id=>document.getElementById(id);
+  const colors=['#8b0000','#c51f20','#e94d25','#f18b28','#f5c443','#d9df54','#a7d65a','#68bd68','#36a88a','#2785aa','#234e9b'];
+  let entries={}, year=new Date().getFullYear(), selected=null, view='weekly', saveTimer=null;
+  try { entries=JSON.parse(localStorage.getItem(KEY)||'{}'); if(!entries||typeof entries!=='object'||Array.isArray(entries)) entries={}; } catch(e){entries={};}
+  const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+  const daysInYear=y=>(new Date(y,1,29).getMonth()===1?366:365);
+  const allKeys=y=>Array.from({length:daysInYear(y)},(_,i)=>{const d=new Date(y,0,1,12);d.setDate(d.getDate()+i);return dateKey(d)});
+  function colorFor(r){if(r===undefined||r===null||!Number.isFinite(Number(r)))return '#e9ebe7';const x=Math.max(0,Math.min(10,Number(r))),lo=Math.floor(x),hi=Math.min(10,lo+1),t=x-lo;const a=colors[lo],b=colors[hi];const ch=(s,i)=>parseInt(s.slice(i,i+2),16);return '#'+[1,3,5].map(i=>Math.round(ch(a,i)*(1-t)+ch(b,i)*t).toString(16).padStart(2,'0')).join('');}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries));$('saveStatus').textContent='Saved on this device';}catch(e){$('saveStatus').textContent='Could not save — export a backup';}}
+  function formatDate(k){return parseKey(k).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});}
+  function render(){
+    $('yearTitle').textContent=year;
+    const keys=allKeys(year),done=keys.filter(k=>entries[k]&&Number.isFinite(Number(entries[k].rating)));
+    const avg=done.length?done.reduce((s,k)=>s+Number(entries[k].rating),0)/done.length:null;
+    $('avgStat').textContent=avg===null?'—':avg.toFixed(1);
+    $('loggedStat').textContent=`${done.length} / ${keys.length}`;
+    const best=done.sort((a,b)=>Number(entries[b].rating)-Number(entries[a].rating))[0];
+    $('bestStat').textContent=best?Number(entries[best].rating).toFixed(1):'—';
+    $('calendar').innerHTML='';
+    if(view==='weekly') renderWeekly(keys); else renderMonthly();
+    if(selected&&selected.startsWith(String(year))) updateSelectedSquare();
+  }
+  function makeDay(k,extra=''){
+    const b=document.createElement('button');b.className='day '+extra;b.type='button';b.dataset.date=k;
+    const e=entries[k],today=dateKey(new Date());
+    b.style.background=colorFor(e?e.rating:null);
+    if(k===today)b.classList.add('today');
+    if(k===selected)b.classList.add('selected');
+    b.setAttribute('aria-label',`${formatDate(k)}${e?' rating '+Number(e.rating).toFixed(1):', not rated'}`);
+    b.title=`${formatDate(k)}${e?' · '+Number(e.rating).toFixed(1)+'/10':''}`;
+    b.addEventListener('click',()=>openDay(k));return b;
+  }
+  function renderWeekly(keys){
+    const scroll=document.createElement('div');scroll.className='week-scroll';
+    const wrap=document.createElement('div');wrap.className='week-content';
+    const labels=document.createElement('div');labels.className='weekday';
+    ['S','M','T','W','T','F','S'].forEach(x=>{const s=document.createElement('span');s.textContent=x;labels.append(s)});
+    wrap.append(labels);
+    const grid=document.createElement('div');grid.className='weekgrid';
+    const first=parseKey(keys[0]).getDay();
+    // One fixed-size column per week; on phones the grid scrolls horizontally.
+    const total=Math.ceil((first+keys.length)/7)*7;
+    for(let i=0;i<total;i++){
+      const dayIndex=i-first;
+      if(dayIndex<0||dayIndex>=keys.length){const blank=document.createElement('span');blank.className='day empty';grid.append(blank);}
+      else grid.append(makeDay(keys[dayIndex]));
+    }
+    wrap.append(grid);scroll.append(wrap);$('calendar').append(scroll);
+  }
+  function renderMonthly(){
+    const wrap=document.createElement('div');wrap.className='monthgrid';
+    const names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    names.forEach((name,m)=>{
+      const box=document.createElement('div');box.className='month';
+      const title=document.createElement('div');title.className='month-name';title.textContent=name;box.append(title);
+      const grid=document.createElement('div');grid.className='month-days';
+      ['S','M','T','W','T','F','S'].forEach(x=>{const s=document.createElement('span');s.style.cssText='font-size:8px;color:#858b83;text-align:center';s.textContent=x;grid.append(s)});
+      const first=new Date(year,m,1,12).getDay(),count=new Date(year,m+1,0).getDate();
+      for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='day empty';grid.append(blank);}
+      for(let d=1;d<=count;d++){
+        const k=dateKey(new Date(year,m,d,12)),btn=makeDay(k);const n=document.createElement('span');n.className='daynum';n.textContent=d;btn.append(n);grid.append(btn);
+      }
+      box.append(grid);wrap.append(box);
+    });$('calendar').append(wrap);
+  }
+  function updateSelectedSquare(){document.querySelectorAll('.day[data-date]').forEach(b=>{if(b.dataset.date===selected){const e=entries[selected];b.style.background=colorFor(e?e.rating:null);b.classList.add('selected');}});}
+  function openDay(k){
+    selected=k;$('detail').hidden=false;$('detailDate').textContent=formatDate(k);
+    const e=entries[k];const rating=e?Number(e.rating):5;
+    $('rating').value=rating;$('ratingValue').textContent=rating.toFixed(1);$('description').value=e?.description||'';
+    $('saveStatus').textContent=e?'Saved entry':'New entry';render();$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  $('rating').addEventListener('input',()=>{$('ratingValue').textContent=Number($('rating').value).toFixed(1);});
+  $('saveBtn').addEventListener('click',()=>{
+    if(!selected)return;const rating=Number($('rating').value),description=$('description').value.trim();
+    entries[selected]={rating,description,updatedAt:new Date().toISOString()};persist();render();$('saveStatus').textContent='Saved on this device';
+  });
+  $('clearBtn').addEventListener('click',()=>{if(!selected)return;if(!confirm('Delete this day’s rating and description?'))return;delete entries[selected];persist();$('description').value='';$('rating').value=5;$('ratingValue').textContent='5.0';render();$('saveStatus').textContent='Entry cleared';});
+  $('closeDetail').addEventListener('click',()=>{$('detail').hidden=true;selected=null;render();});
+  function setView(v){view=v;$('weeklyBtn').classList.toggle('active',v==='weekly');$('monthlyBtn').classList.toggle('active',v==='monthly');$('weeklyBtn').setAttribute('aria-pressed',v==='weekly');$('monthlyBtn').setAttribute('aria-pressed',v==='monthly');render();}
+  $('weeklyBtn').addEventListener('click',()=>setView('weekly'));$('monthlyBtn').addEventListener('click',()=>setView('monthly'));
+  $('prevYear').addEventListener('click',()=>{year--;selected=null;$('detail').hidden=true;render();});
+  $('nextYear').addEventListener('click',()=>{year++;selected=null;$('detail').hidden=true;render();});
+  colors.forEach(c=>{const s=document.createElement('span');s.className='swatch';s.style.background=c;$('legendColors').append(s);});
+  $('menuBtn').addEventListener('click',()=>$('menuPop').classList.toggle('open'));
+  document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('menuPop').classList.remove('open');});
+  $('exportBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({app:'Year in Review',version:1,exportedAt:new Date().toISOString(),entries},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='year-in-review-backup.json';a.click();URL.revokeObjectURL(url);$('menuPop').classList.remove('open');
+  });
+  $('importBtn').addEventListener('click',()=>{$('fileInput').click();$('menuPop').classList.remove('open');});
+  $('fileInput').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{const data=JSON.parse(await file.text()),incoming=data.entries||data;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw Error('Invalid backup');if(!confirm('Import this backup? Matching dates will be replaced; other entries will be kept.'))return;for(const [k,v] of Object.entries(incoming)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&Number.isFinite(Number(v.rating)))entries[k]={rating:Math.max(0,Math.min(10,Number(v.rating))),description:String(v.description||'')};}persist();render();alert('Backup imported.');}catch(err){alert('That file could not be read as a Year in Review backup.');}finally{e.target.value='';}
+  });
+  $('aboutBtn').addEventListener('click',()=>{alert('Your ratings and descriptions are stored in this browser’s local storage on this device. They are not uploaded to a server. Export a JSON backup occasionally. Clearing Safari website data may erase your entries.');$('menuPop').classList.remove('open');});
+  render();
+})();
+</script>
+</body>
+</html>
